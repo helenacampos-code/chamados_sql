@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Chamado #{{ chamado.id }}{% endblock %}
+{% block content %}
+<section class="cabecalho"><div><p class="etiqueta">DETALHES DO ATENDIMENTO</p><h1>Chamado #{{ chamado.id }}</h1>
+<p class="subtitulo">Acompanhe os dados e as movimentações registradas.</p></div>
+<a class="botao secundario" href="{{ url_for('index') }}">← Voltar</a></section>
+<section class="painel">
+  <div class="dados">
+    <div><small>Solicitante</small><strong>{{ chamado.solicitante.nome }}</strong></div>
+    <div><small>E-mail</small><strong>{{ chamado.solicitante.email }}</strong></div>
+    <div><small>Equipamento</small><strong>{{ chamado.equipamento }}</strong></div>
+    <div><small>Categoria</small><strong>{{ chamado.categoria.nome }}</strong></div>
+    <div><small>Status atual</small><strong>{{ chamado.status }}</strong></div>
+    <div><small>Data de criação</small><strong>{{ chamado.data_criacao.strftime('%d/%m/%Y %H:%M') }}</strong></div>
+    <div class="descricao"><small>Descrição</small><p>{{ chamado.descricao }}</p></div>
+  </div>
+</section>
+<section class="painel">
+  <h2>Atualizar atendimento</h2>
+  <form method="POST" action="{{ url_for('atualizar', chamado_id=chamado.id) }}" class="formulario">
+    <label>Responsável<input name="responsavel" placeholder="Nome de quem está atendendo"></label>
+    <label>Novo status<select name="status">
+      {% for s in ["Aberto", "Em andamento", "Concluído"] %}
+      <option value="{{ s }}" {% if chamado.status == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select></label>
+    <label class="largura">Comentário ou observação<textarea name="comentario" rows="3" placeholder="Descreva uma ação realizada (opcional)..."></textarea></label>
+    <div class="largura"><button class="botao" type="submit">Salvar atualização</button></div>
+  </form>
+</section>
+<section class="painel">
+  <h2>Histórico de atendimento (MongoDB)</h2>
+  {% if historico %}
+    <div class="linha-tempo">
+    {% for item in historico %}
+      <article class="evento"><span class="ponto"></span>
+        <small>{{ item.data.strftime('%d/%m/%Y às %H:%M') if item.data else 'Data não informada' }}</small>
+        <h3>{{ item.acao }}</h3><p>{{ item.observacao }}</p>
+        <small>Responsável: {{ item.responsavel }}</small>
+      </article>
+    {% endfor %}
+    </div>
+  {% else %}
+    <p class="subtitulo">Nenhum registro encontrado. Verifique se o MongoDB está ligado e se houve movimentações.</p>
+  {% endif %}
+</section>
+{% endblock %}

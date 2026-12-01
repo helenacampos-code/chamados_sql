@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Novo chamado{% endblock %}
+{% block content %}
+<section class="cabecalho"><div><p class="etiqueta">NOVA SOLICITAÇÃO</p><h1>Cadastrar chamado</h1>
+<p class="subtitulo">Informe os dados do problema para registrar o atendimento.</p></div></section>
+<section class="painel formulario">
+<form method="POST">
+  <label>Nome do solicitante<input name="nome" required placeholder="Ex.: Maria da Silva"></label>
+  <label>E-mail do solicitante<input type="email" name="email" required placeholder="maria@email.com"></label>
+  <label>Equipamento<input name="equipamento" required placeholder="Ex.: Computador do laboratório"></label>
+  <label>Categoria<select name="categoria_id" required><option value="">Selecione uma categoria</option>
+    {% for cat in categorias %}<option value="{{ cat.id }}">{{ cat.nome }}</option>{% endfor %}
+  </select></label>
+  <label class="largura">Descrição do problema<textarea name="descricao" rows="5" required placeholder="Descreva o que está acontecendo..."></textarea></label>
+  <div class="acoes largura"><a class="botao secundario" href="{{ url_for('index') }}">Cancelar</a><button class="botao" type="submit">Salvar chamado</button></div>
+</form>
+</section>
+{% endblock %}

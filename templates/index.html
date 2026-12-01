@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Chamados | Central de Suporte{% endblock %}
+{% block content %}
+<section class="cabecalho">
+  <div><p class="etiqueta">GERENCIAMENTO DE ATENDIMENTOS</p><h1>Chamados de suporte</h1>
+  <p class="subtitulo">Acompanhe solicitações e mantenha os atendimentos organizados.</p></div>
+  <a class="botao" href="{{ url_for('novo') }}">+ Novo chamado</a>
+</section>
+<section class="painel">
+  <h2>Chamados cadastrados</h2>
+  {% if chamados %}
+  <div class="tabela-wrap"><table>
+    <thead><tr><th>Nº</th><th>Solicitante</th><th>Equipamento</th><th>Categoria</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for c in chamados %}
+      <tr><td>#{{ c.id }}</td><td>{{ c.solicitante.nome }}</td><td>{{ c.equipamento }}</td>
+      <td>{{ c.categoria.nome }}</td><td><span class="status {{ c.status|lower|replace(' ', '-') }}">{{ c.status }}</span></td>
+      <td><a class="link" href="{{ url_for('detalhe', chamado_id=c.id) }}">Ver detalhes →</a></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+    <div class="vazio"><h3>Nenhum chamado cadastrado</h3><p>Cadastre o primeiro chamado para começar a acompanhar os atendimentos.</p>
+    <a class="botao" href="{{ url_for('novo') }}">Cadastrar chamado</a></div>
+  {% endif %}
+</section>
+{% endblock %}
